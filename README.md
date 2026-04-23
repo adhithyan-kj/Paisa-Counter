@@ -12,7 +12,8 @@
 -   **Advanced Hough Transform Engine**: Robust circle detection that works even when coins are touching or overlapping.
 -   **Real-Time CV Tuning**: Interactive sliders for Sensitivity, Minimum Distance, and Radius allow you to calibrate the AI live for any lighting condition.
 -   **Geometric Shape Analysis**: Uses mathematical circularity filtering to ignore complex geometric backgrounds (like checkered tables).
--   **Premium Aesthetics**: Sleek dark-mode interface with glassmorphism and dynamic animations.
+-   **Live Camera Capture**: Access your device's camera directly to snap photos of coins in real-time. Optimized for mobile mobile devices.
+-   **Premium Aesthetics**: Sleek dark-mode interface with glassmorphism and dynamic animations. Fully responsive for all screen sizes.
 
 ## 🚀 Technical Highlights
 
