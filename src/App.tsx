@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { UploadCloud, Loader2, IndianRupee, RefreshCw, Camera, Sparkles, Cpu, Coins, Settings2 } from 'lucide-react';
+import { Loader2, RefreshCw, Camera, Cpu, Settings2 } from 'lucide-react';
 import './App.css';
 
 // Declare cv so TypeScript doesn't complain
