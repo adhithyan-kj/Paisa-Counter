@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Loader2, RefreshCw, Camera, Cpu, Settings2, Upload, X, Check } from 'lucide-react';
+import { Loader2, RefreshCw, Camera, Settings2, Upload, X } from 'lucide-react';
 import './App.css';
 
 // Declare cv so TypeScript doesn't complain
@@ -29,7 +29,7 @@ const App: React.FC = () => {
   const [minDist, setMinDist] = useState<number>(20); 
   const [minRadius, setMinRadius] = useState<number>(10); 
   const [maxRadius, setMaxRadius] = useState<number>(40); 
-  const [edgeThreshold, setEdgeThreshold] = useState<number>(80); 
+  const [edgeThreshold] = useState<number>(80); 
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
