@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
-import { Loader2, RefreshCw, Camera, Settings2, Upload, X } from 'lucide-react';
+import { Loader2, RefreshCw, Camera, Settings2, Upload, X, ChevronDown, ChevronUp } from 'lucide-react';
 import './App.css';
 
 // Declare cv so TypeScript doesn't complain
@@ -13,6 +13,7 @@ const App: React.FC = () => {
   const [cvReady, setCvReady] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   
   // Technical features to cycle through
   const techFeatures = [
@@ -250,6 +251,11 @@ const App: React.FC = () => {
                 <span>Upload Photo</span>
               </div>
             </div>
+            
+            <p className="intro-text">
+              Paisa Counter uses advanced computer vision to count your Indian Rupee coins. 
+              Just snap a photo and get the total value instantly!
+            </p>
             {cameraError && <p className="error-text">{cameraError}</p>}
           </div>
         )}
@@ -259,17 +265,15 @@ const App: React.FC = () => {
             <div className="camera-view">
               <video ref={videoRef} autoPlay playsInline muted />
               <div className="camera-overlay">
-                <div className="camera-guide"></div>
               </div>
             </div>
             <div className="camera-controls">
               <button className="btn btn-secondary btn-icon" onClick={stopCamera}>
                 <X size={24} />
               </button>
-              <button className="btn btn-primary btn-capture" onClick={capturePhoto}>
-                <div className="inner-circle"></div>
+              <button className="btn btn-primary" onClick={capturePhoto} style={{ flex: 1, margin: '0 1rem' }}>
+                <Camera size={24} /> Capture
               </button>
-              <div style={{ width: '48px' }}></div> {/* Spacer */}
             </div>
           </div>
         )}
@@ -286,37 +290,48 @@ const App: React.FC = () => {
 
               <div className="controls-column">
                 <div className="tuning-section">
-                  <h3 className="section-title">
-                    <Settings2 size={20} className="text-gradient" /> 
-                    Live Tuning
+                  <h3 
+                    className="section-title" 
+                    onClick={() => setShowAdvanced(!showAdvanced)}
+                    style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: 0, userSelect: 'none' }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <Settings2 size={20} className="text-gradient" /> 
+                      Advanced Tuning
+                    </div>
+                    {showAdvanced ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                   </h3>
                   
-                  <div className="control-group">
-                    <div className="control-label">
-                      <span>Sensitivity</span>
-                      <span className="text-gradient">{sensitivity}%</span>
-                    </div>
-                    <input type="range" min="10" max="95" value={sensitivity} onChange={(e) => setSensitivity(parseInt(e.target.value))} />
-                  </div>
+                  {showAdvanced && (
+                    <div className="advanced-controls" style={{ marginTop: '1.5rem', animation: 'slideDown 0.3s ease-out' }}>
+                      <div className="control-group">
+                        <div className="control-label">
+                          <span>Sensitivity</span>
+                          <span className="text-gradient">{sensitivity}%</span>
+                        </div>
+                        <input type="range" min="10" max="95" value={sensitivity} onChange={(e) => setSensitivity(parseInt(e.target.value))} />
+                      </div>
 
-                  <div className="control-group">
-                    <div className="control-label">
-                      <span>Min Distance</span>
-                      <span className="text-gradient">{minDist}px</span>
-                    </div>
-                    <input type="range" min="5" max="100" value={minDist} onChange={(e) => setMinDist(parseInt(e.target.value))} />
-                  </div>
+                      <div className="control-group">
+                        <div className="control-label">
+                          <span>Min Distance</span>
+                          <span className="text-gradient">{minDist}px</span>
+                        </div>
+                        <input type="range" min="5" max="100" value={minDist} onChange={(e) => setMinDist(parseInt(e.target.value))} />
+                      </div>
 
-                  <div className="radius-grid">
-                    <div className="control-group">
-                      <div className="control-label"><span>Min Radius</span></div>
-                      <input type="range" min="5" max="100" value={minRadius} onChange={(e) => setMinRadius(parseInt(e.target.value))} />
+                      <div className="radius-grid">
+                        <div className="control-group">
+                          <div className="control-label"><span>Min Radius</span></div>
+                          <input type="range" min="5" max="100" value={minRadius} onChange={(e) => setMinRadius(parseInt(e.target.value))} />
+                        </div>
+                        <div className="control-group">
+                          <div className="control-label"><span>Max Radius</span></div>
+                          <input type="range" min="10" max="150" value={maxRadius} onChange={(e) => setMaxRadius(parseInt(e.target.value))} />
+                        </div>
+                      </div>
                     </div>
-                    <div className="control-group">
-                      <div className="control-label"><span>Max Radius</span></div>
-                      <input type="range" min="10" max="150" value={maxRadius} onChange={(e) => setMaxRadius(parseInt(e.target.value))} />
-                    </div>
-                  </div>
+                  )}
                 </div>
 
                 <div className="denomination-section">
@@ -349,6 +364,10 @@ const App: React.FC = () => {
           </div>
         )}
       </main>
+
+      <footer className="app-footer">
+        Made with ❤️ By Adhithyan K J
+      </footer>
     </div>
   );
 }
