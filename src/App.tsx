@@ -14,24 +14,29 @@ const App: React.FC = () => {
   const [isCameraOpen, setIsCameraOpen] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [showAdvanced, setShowAdvanced] = useState(false);
-  
+
   // Technical features to cycle through
   const techFeatures = [
-    "INTELLIGENT INR DETECTION",
+    "INTELLIGENT DETECTION",
     "OPENCV.JS POWERED",
     "HOUGH TRANSFORM ENGINE",
-    "REAL-TIME CV TUNING",
-    "GEOMETRIC SHAPE ANALYSIS"
+    "REAL-TIME TUNING",
+    "GEOMETRIC SHAPE ANALYSIS",
+    "AI-DRIVEN CANNY OPTIMIZATION",
+    "AI-ENHANCED RADIUS ESTIMATION",
+    "SMART MEDIAN DENOISING",
+    "INTELLIGENT CONTRAST MAPPING",
+    "SMART OPTICAL CAPTURE LOGIC"
   ];
   const [currentFeatureIndex, setCurrentFeatureIndex] = useState(0);
 
   // Ultimate Hough Circle Parameters
-  const [sensitivity, setSensitivity] = useState<number>(75); 
-  const [minDist, setMinDist] = useState<number>(20); 
-  const [minRadius, setMinRadius] = useState<number>(10); 
-  const [maxRadius, setMaxRadius] = useState<number>(40); 
-  const [edgeThreshold] = useState<number>(80); 
-  
+  const [sensitivity, setSensitivity] = useState<number>(75);
+  const [minDist, setMinDist] = useState<number>(20);
+  const [minRadius, setMinRadius] = useState<number>(10);
+  const [maxRadius, setMaxRadius] = useState<number>(40);
+  const [edgeThreshold] = useState<number>(80);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,7 +50,7 @@ const App: React.FC = () => {
         clearInterval(checkCv);
       }
     }, 500);
-    
+
     const featureInterval = setInterval(() => {
       setCurrentFeatureIndex((prev) => (prev + 1) % techFeatures.length);
     }, 3000);
@@ -68,8 +73,8 @@ const App: React.FC = () => {
     setCameraError(null);
     setIsCameraOpen(true);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'environment' } 
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' }
       });
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
@@ -158,7 +163,7 @@ const App: React.FC = () => {
       let blurred = new cv.Mat();
       src.copyTo(dst);
       cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY, 0);
-      gray.convertTo(gray, -1, 1.2, 10); 
+      gray.convertTo(gray, -1, 1.2, 10);
       cv.medianBlur(gray, blurred, 5);
       let circles = new cv.Mat();
       const param2 = Math.max(10, 100 - sensitivity);
@@ -203,7 +208,7 @@ const App: React.FC = () => {
       srcMatRef.current.delete();
       srcMatRef.current = null;
     }
-    if(fileInputRef.current) fileInputRef.current.value = '';
+    if (fileInputRef.current) fileInputRef.current.value = '';
     stopCamera();
   };
 
@@ -220,7 +225,7 @@ const App: React.FC = () => {
         </div>
         {!cvReady && (
           <div className="cv-status">
-            <Loader2 size={16} className="spinner" /> 
+            <Loader2 size={16} className="spinner" />
             <small>Loading AI Engine...</small>
           </div>
         )}
@@ -233,12 +238,12 @@ const App: React.FC = () => {
               <button className="btn btn-primary btn-large" disabled={!cvReady} onClick={startCamera}>
                 <Camera size={24} /> Open Camera
               </button>
-              
+
               <div className="divider">
                 <span>OR</span>
               </div>
 
-              <div 
+              <div
                 className={`upload-area-mini ${dragActive ? "drag-active" : ""}`}
                 onDragEnter={handleDrag}
                 onDragLeave={handleDrag}
@@ -251,9 +256,9 @@ const App: React.FC = () => {
                 <span>Upload Photo</span>
               </div>
             </div>
-            
+
             <p className="intro-text">
-              Paisa Counter uses advanced computer vision to count your Indian Rupee coins. 
+              Paisa Counter uses advanced computer vision to count your Indian Rupee coins.
               Just snap a photo and get the total value instantly!
             </p>
             {cameraError && <p className="error-text">{cameraError}</p>}
@@ -290,18 +295,18 @@ const App: React.FC = () => {
 
               <div className="controls-column">
                 <div className="tuning-section">
-                  <h3 
-                    className="section-title" 
+                  <h3
+                    className="section-title"
                     onClick={() => setShowAdvanced(!showAdvanced)}
                     style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: 0, userSelect: 'none' }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <Settings2 size={20} className="text-gradient" /> 
+                      <Settings2 size={20} className="text-gradient" />
                       Advanced Tuning
                     </div>
                     {showAdvanced ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
                   </h3>
-                  
+
                   {showAdvanced && (
                     <div className="advanced-controls" style={{ marginTop: '1.5rem', animation: 'slideDown 0.3s ease-out' }}>
                       <div className="control-group">
@@ -355,7 +360,7 @@ const App: React.FC = () => {
                     <div className="result-label">Total</div>
                   </div>
                 </div>
-                
+
                 <button className="btn btn-secondary btn-full" onClick={resetScanner}>
                   <RefreshCw size={18} /> New Photo
                 </button>
